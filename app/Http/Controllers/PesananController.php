@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\NotaPemesanan;
 use App\Models\DetailOrder;
 use App\Models\Menu;
+use App\Models\MenuBahanBaku;
+use App\Models\Meja;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -25,7 +27,9 @@ class PesananController extends Controller
     public function create()
     {
         $menus = Menu::all();
-        return view('pesanan.create', compact('menus'));
+        $occupiedMejas = NotaPemesanan::where('status_pembayaran', 'Belum Dibayar')->pluck('no_meja');
+        $mejas = Meja::whereNotIn('no_meja', $occupiedMejas)->get();
+        return view('pesanan.create', compact('menus', 'mejas'));
     }
 
     /**
@@ -51,6 +55,21 @@ class PesananController extends Controller
             $total_harga += $subtotal;
         }
 
+        // Validate stock availability
+        foreach ($request->items as $item) {
+            $menu = Menu::with('menuBahan.bahanBaku')->find($item['kode_menu']);
+            if ($menu->stok < $item['jumlah']) {
+                return back()->withErrors(['items' => "Stok menu {$menu->nama_menu} tidak cukup. Stok tersedia: {$menu->stok}, dibutuhkan: {$item['jumlah']}"])->withInput();
+            }
+            foreach ($menu->menuBahan as $menuBahan) {
+                $bahan = $menuBahan->bahanBaku;
+                $required = $item['jumlah'] * $menuBahan->jumlah;
+                if ($bahan->jumlah < $required) {
+                    return back()->withErrors(['items' => "Stok {$bahan->nama_bahan_baku} tidak cukup. Stok tersedia: {$bahan->jumlah}, dibutuhkan: {$required}"])->withInput();
+                }
+            }
+        }
+
         NotaPemesanan::create([
             'no_nota' => $no_nota,
             'tanggal' => now()->toDateString(),
@@ -59,7 +78,17 @@ class PesananController extends Controller
             'total_harga' => $total_harga,
             'status_pembayaran' => 'Belum Dibayar',
         ]);
+// Reduce stock after order
+        foreach ($request->items as $item) {
+            $menu = Menu::with('menuBahan.bahanBaku')->find($item['kode_menu']);
+            foreach ($menu->menuBahan as $menuBahan) {
+                $bahan = $menuBahan->bahanBaku;
+                $reduce = $item['jumlah'] * $menuBahan->jumlah;
+                $bahan->decrement('jumlah', $reduce);
+            }
+        }
 
+        
         foreach ($request->items as $item) {
             $menu = Menu::find($item['kode_menu']);
             DetailOrder::create([

@@ -22,7 +22,7 @@
             <thead class="bg-gray-50">
                 <tr>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kode Meja</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No Meja</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kapasitas</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
@@ -33,7 +33,7 @@
                 @forelse($mejas as $meja)
                     <tr>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $no++ }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $meja->kode_meja }}</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $meja->no_meja }}</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $meja->kapasitas }}</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                             <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $meja->status == 'Tersedia' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">
@@ -47,7 +47,7 @@
                                 </svg>
                                 Edit
                             </a>
-                            <form action="{{ route('meja.destroy', $meja) }}" method="POST" class="inline" onsubmit="return confirm('Hapus meja {{ $meja->kode_meja }}?')">
+                            <form action="{{ route('meja.destroy', $meja) }}" method="POST" class="inline" onsubmit="return confirm('Hapus meja {{ $meja->no_meja }}?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="bg-red-500 hover:bg-red-600 text-white p-2 rounded-md inline-flex items-center">

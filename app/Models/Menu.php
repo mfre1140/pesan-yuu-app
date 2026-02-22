@@ -21,4 +21,9 @@ class Menu extends Model
 
     // Disable timestamps if the legacy table doesn't have them
     public $timestamps = false;
+
+    public function menuBahan()
+    {
+        return $this->hasMany(MenuBahanBaku::class, 'menu_id', 'kode_menu');
+    }
 }

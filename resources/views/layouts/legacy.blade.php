@@ -30,12 +30,12 @@
 <body class="bg-primary-krem">
     <div class="flex min-h-screen">
         <!-- Sidebar -->
-        <aside class="w-64 bg-white shadow-lg">
+        <aside class="w-64 bg-white shadow-lg flex flex-col">
             <div class="p-6">
                 <h1 class="text-2xl font-bold text-accent-gold">Pesan yUU</h1>
                 <p class="text-gray-600">Restaurant Management</p>
             </div>
-            <nav class="mt-6">
+            <nav class="mt-6 flex-1 overflow-y-auto">
                 <ul>
                     <li class="px-6 py-3 {{ request()->routeIs('menu.*') ? 'bg-accent-gold text-white' : 'hover:bg-gray-100' }}">
                         <a href="{{ route('menu.index') }}" class="flex items-center">
@@ -64,7 +64,7 @@
                     </li>
                 </ul>
             </nav>
-            <div class="absolute bottom-0 w-64 p-6">
+            <div class="mt-auto p-6">
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="w-full bg-danger-red hover:bg-red-600 text-white py-2 rounded">

@@ -17,7 +17,12 @@
             </div>
             <div class="mb-4">
                 <label for="no_meja" class="block text-sm font-medium text-gray-700">No Meja</label>
-                <input type="number" name="no_meja" id="no_meja" value="{{ old('no_meja') }}" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
+                <select name="no_meja" id="no_meja" class="mt-1 block w-full border-gray-300 focus:border-accent-gold focus:ring-accent-gold rounded-md shadow-sm" required>
+                    <option value="">Pilih Meja</option>
+                    @foreach($mejas as $meja)
+                        <option value="{{ $meja->no_meja }}" {{ old('no_meja') == $meja->no_meja ? 'selected' : '' }}>Meja {{ $meja->no_meja }}</option>
+                    @endforeach
+                </select>
                 @error('no_meja')
                     <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                 @enderror

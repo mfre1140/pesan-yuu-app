@@ -12,7 +12,7 @@ class MejaController extends Controller
      */
     public function index()
     {
-        $mejas = Meja::orderBy('kode_meja', 'asc')->get();
+        $mejas = Meja::orderBy('no_meja', 'asc')->get();
         return view('meja.index', compact('mejas'));
     }
 
@@ -30,7 +30,7 @@ class MejaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'kode_meja' => 'required|string|max:3|unique:meja,kode_meja',
+            'no_meja' => 'required|integer|unique:meja,no_meja',
             'kapasitas' => 'required|integer|min:1',
             'status' => 'required|in:Tersedia,Terisi',
         ]);

@@ -7,12 +7,12 @@ use Illuminate\Database\Eloquent\Model;
 class Meja extends Model
 {
     protected $table = 'Meja';
-    protected $primaryKey = 'kode_meja';
+    protected $primaryKey = 'no_meja';
     public $incrementing = false;
-    protected $keyType = 'string';
+    protected $keyType = 'int';
 
     protected $fillable = [
-        'kode_meja',
+        'no_meja',
         'kapasitas',
         'status',
     ];
