@@ -1,0 +1,84 @@
+/* public/css/style.css */
+
+/* Warna sesuai DDPL */
+.bg-primary-krem { background-color: #F5F5DC; } /* Krem/Coklat Muda */
+.text-accent-gold { color: #FFD700; }     /* Kuning/Emas untuk teks */
+.bg-accent-gold { background-color: #FFD700; } /* Kuning/Emas untuk latar belakang */
+.bg-success-green { background-color: #228B22; } /* Hijau untuk sukses */
+.bg-danger-red { background-color: #DC143C; }    /* Merah untuk bahaya/hapus */
+.bg-info-blue { background-color: #4169E1; }     /* Biru untuk info/detail */
+.bg-yellow-500 { background-color: #FBBF24; } /* Warna kuning standar Tailwind untuk tombol edit */
+.hover\:bg-yellow-600:hover { background-color: #D97706; } /* Hover state untuk tombol edit */
+.bg-red-500 { background-color: #EF4444; } /* Warna merah standar Tailwind untuk tombol delete */
+.hover\:bg-red-600:hover { background-color: #DC2626; } /* Hover state untuk tombol delete */
+
+
+/* Styling Umum */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font yang bersih */
+}
+
+/* Styling untuk Modal (Pop-up) */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    /* Ubah atau tambahkan properti berikut */
+    width: 95%; /* Berikan lebih banyak lebar, bisa disesuaikan */
+    max-width: 1000px; /* Lebar maksimal yang lebih besar, sesuaikan kebutuhan */
+    min-width: 700px; /* Tambahkan min-width agar tidak terlalu kecil di layar sedang */
+    /* Akhir perubahan */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    position: relative;
+    display: flex; /* Tambahkan ini agar konten di dalamnya bisa diatur dengan flexbox */
+    flex-direction: column; /* Konten diatur vertikal */
+}
+
+.modal.hidden {
+    display: none;
+}
+
+/* --- Perbaikan CSS untuk Ikon Pencarian --- */
+/* Targetkan SVG yang berada di dalam div dengan class 'relative' DAN setelah input */
+.relative input + svg {
+    /* Ini adalah posisi yang sudah ada di HTML */
+    position: absolute;
+    left: 0.75rem; /* 12px dari kiri */
+    top: 50%;
+    transform: translateY(-50%);
+
+    /* Ini adalah perbaikan utama: pastikan ukuran SVG ditetapkan */
+    width: 1.25rem; /* 20px */
+    height: 1.25rem; /* 20px */
+    color: #9CA3AF; /* Warna abu-abu ikon, jika tidak diatur di HTML */
+    pointer-events: none; /* Agar klik pada ikon tembus ke input di belakangnya */
+}
+
+/* Pastikan input memiliki padding kiri yang cukup agar teks tidak menutupi ikon */
+.relative input {
+    padding-left: 2.5rem; /* Harus lebih besar dari `left` + `width` ikon */
+}
+
+/* --- Styling Tambahan untuk Tombol Aksi di Tabel (Edit & Delete) --- */
+/* Pastikan ikon di dalam tombol aksi juga memiliki ukuran yang benar */
+.bg-yellow-500 svg,
+.bg-red-500 svg {
+    width: 1.25rem; /* 20px */
+    height: 1.25rem; /* 20px */
+    vertical-align: middle; /* Untuk alignment yang lebih baik jika ada teks di samping ikon */
+}
