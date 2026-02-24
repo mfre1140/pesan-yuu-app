@@ -100,6 +100,9 @@ class PesananController extends Controller
             ]);
         }
 
+        // Update meja status to Terisi
+        Meja::where('no_meja', $request->no_meja)->update(['status' => 'Terisi']);
+
         return redirect()->route('pesanan.index')->with('success', 'Pesanan berhasil ditambahkan');
     }
 

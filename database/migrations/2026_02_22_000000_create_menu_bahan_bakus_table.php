@@ -11,13 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('menu_bahan_baku', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('menu_id')->constrained('menus')->onDelete('cascade');
-            $table->foreignId('bahan_baku_id')->constrained('bahan_baku')->onDelete('cascade');
-            $table->integer('jumlah')->nullable(); // jumlah bahan yang digunakan per menu
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('menu_bahan_baku')) {
+            Schema::create('menu_bahan_baku', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('menu_id')->constrained('menus')->onDelete('cascade');
+                $table->foreignId('bahan_baku_id')->constrained('bahan_baku')->onDelete('cascade');
+                $table->integer('jumlah')->nullable(); // jumlah bahan yang digunakan per menu
+                $table->timestamps();
+            });
+        }
     }
 
     /**

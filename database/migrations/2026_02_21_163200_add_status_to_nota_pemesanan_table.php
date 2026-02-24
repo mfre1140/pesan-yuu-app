@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::table('Nota_Pemesanan', function (Blueprint $table) {
             if (!Schema::hasColumn('Nota_Pemesanan', 'status')) {
-                $table->enum('status', ['Belum Dibayar', 'Dibayar'])->default('Belum Dibayar')->after('tanggal_pesanan');
+                $table->enum('status', ['Belum Dibayar', 'Dibayar'])->default('Belum Dibayar')->after('tanggal');
             }
         });
     }

@@ -14,6 +14,13 @@ class MenuController extends Controller
     public function index()
     {
         $menus = Menu::orderBy('kode_menu', 'asc')->get();
+
+        $lowStock = $menus->where('stok', '<', 10);
+        if ($lowStock->count() > 0) {
+            $names = $lowStock->pluck('nama_menu')->join(', ');
+            session()->flash('warning', 'Stok menu rendah: ' . $names);
+        }
+
         return view('menu.index', compact('menus'));
     }
 
@@ -22,7 +29,8 @@ class MenuController extends Controller
      */
     public function create()
     {
-        return view('menu.create');
+        $bahanBakus = \App\Models\BahanBaku::all();
+        return view('menu.create', compact('bahanBakus'));
     }
 
     /**
@@ -56,7 +64,9 @@ class MenuController extends Controller
      */
     public function edit(Menu $menu)
     {
-        return view('menu.edit', compact('menu'));
+        $bahanBakus = \App\Models\BahanBaku::all();
+        $menu->load('menuBahan');
+        return view('menu.edit', compact('menu', 'bahanBakus'));
     }
 
     /**

@@ -26,7 +26,7 @@
             <div class="mb-4">
                 <label for="metode_pembayaran" class="block text-sm font-medium text-gray-700">Metode Pembayaran</label>
                 <select name="metode_pembayaran" id="metode_pembayaran" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" required>
-                    <option value="Cash" {{ old('metode_pembayaran') == 'Cash' ? 'selected' : '' }}>Cash</option>
+                    <option value="Cash" {{ old('metode_pembayaran', 'Cash') == 'Cash' ? 'selected' : '' }}>Cash</option>
                     <option value="QRIS" {{ old('metode_pembayaran') == 'QRIS' ? 'selected' : '' }}>QRIS</option>
                 </select>
                 @error('metode_pembayaran')
@@ -34,7 +34,7 @@
                 @enderror
             </div>
 
-            <div class="mb-4" id="cashInput" style="display: {{ old('metode_pembayaran') == 'Cash' ? 'block' : 'none' }};">
+            <div class="mb-4" id="cashInput" style="display: {{ old('metode_pembayaran', 'Cash') == 'Cash' ? 'block' : 'none' }};">
                 <label for="uang_dibayar" class="block text-sm font-medium text-gray-700">Uang Dibayar</label>
                 <input type="number" name="uang_dibayar" id="uang_dibayar" value="{{ old('uang_dibayar') }}" class="mt-1 block w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
                 @error('uang_dibayar')
@@ -50,14 +50,13 @@
     </div>
 
     <script>
-        document.getElementById('metode_pembayaran').addEventListener('change', function() {
+        function updateCashInputVisibility() {
             var cashInput = document.getElementById('cashInput');
-            if (this.value === 'Cash') {
-                cashInput.style.display = 'block';
-            } else {
-                cashInput.style.display = 'none';
-            }
-        });
+            cashInput.style.display = document.getElementById('metode_pembayaran').value === 'Cash' ? 'block' : 'none';
+        }
+
+        document.getElementById('metode_pembayaran').addEventListener('change', updateCashInputVisibility);
+        updateCashInputVisibility();
 
         document.getElementById('uang_dibayar').addEventListener('input', function() {
             var total = {{ $totalHarga }};

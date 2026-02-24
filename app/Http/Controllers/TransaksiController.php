@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\NotaPemesanan;
 use App\Models\StrukTransaksi;
 use App\Models\LaporanKeuangan;
+use App\Models\Meja;
 use Illuminate\Http\Request;
 
 class TransaksiController extends Controller
@@ -71,8 +72,9 @@ class TransaksiController extends Controller
         $kembalian = 0;
         if ($request->metode_pembayaran == 'Cash') {
             $kembalian = $request->uang_dibayar - $totalHarga;
-            if ($kembalian < 0) {
-                return back()->withErrors(['uang_dibayar' => 'Uang dibayar kurang dari total harga']);
+
+            if ($request->uang_dibayar < $totalHarga) {
+                return back()->withErrors(['uang_dibayar' => 'Uang yang dibayar kurang dari total harga. Total: Rp' . number_format($totalHarga, 0, ',', '.') . ', Dibayar: Rp' . number_format($request->uang_dibayar, 0, ',', '.')]);
             }
 
             $struk = StrukTransaksi::create([
@@ -97,6 +99,9 @@ class TransaksiController extends Controller
             $transaksi->status_pembayaran = 'Dibayar';
             $transaksi->save();
 
+            // Update meja status to Tersedia
+            Meja::where('no_meja', $transaksi->no_meja)->update(['status' => 'Tersedia']);
+
             return view('transaksi.receipt', compact('transaksi', 'totalHarga', 'kembalian', 'struk'));
         } elseif ($request->metode_pembayaran == 'QRIS') {
             // Create StrukTransaksi
@@ -104,12 +109,17 @@ class TransaksiController extends Controller
                 'no_nota' => $transaksi->no_nota,
                 'total_harga' => $totalHarga,
                 'metode_pembayaran' => $request->metode_pembayaran,
+                'uang_dibayar' => $request->uang_dibayar,
+                'kembalian' => 0,
                 'tanggal_transaksi' => now(),
                 'pegawai' => auth()->user()->name ?? 'Admin',
             ]);
 
             // Update NotaPemesanan status to Dibayar
             $transaksi->update(['status_pembayaran' => 'Dibayar']);
+
+            // Update meja status to Tersedia
+            Meja::where('no_meja', $transaksi->no_meja)->update(['status' => 'Tersedia']);
 
             // Add to LaporanKeuangan as Pemasukan
             LaporanKeuangan::create([
@@ -125,10 +135,15 @@ class TransaksiController extends Controller
     }
 
     /**
-     * Remove the specified resource from storage.
+     * Confirm QRIS payment and show receipt
      */
-    public function destroy(string $id)
+    public function confirmQris($id)
     {
-        //
+        $transaksi = NotaPemesanan::with('detailOrders.menu')->findOrFail($id);
+        $struk = StrukTransaksi::where('no_nota', $id)->firstOrFail();
+        $totalHarga = $transaksi->detailOrders->sum(fn($detail) => $detail->jumlah * $detail->harga_satuan);
+        $kembalian = 0;
+        return view('transaksi.receipt', compact('transaksi', 'totalHarga', 'kembalian', 'struk'));
     }
+
 }

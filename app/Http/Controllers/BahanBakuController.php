@@ -13,6 +13,13 @@ class BahanBakuController extends Controller
     public function index()
     {
         $bahanBakus = BahanBaku::orderBy('kode_bahan_baku', 'asc')->get();
+
+        $lowStock = $bahanBakus->where('jumlah', '<', 50);
+        if ($lowStock->count() > 0) {
+            $names = $lowStock->pluck('nama_bahan_baku')->join(', ');
+            session()->flash('warning', 'Stok bahan baku rendah: ' . $names);
+        }
+
         return view('bahanbaku.index', compact('bahanBakus'));
     }
 

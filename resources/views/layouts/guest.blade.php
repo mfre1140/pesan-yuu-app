@@ -30,9 +30,10 @@
             .bg-accent-gold { background-color: #FFD700; }
             .text-accent-gold { color: #FFD700; }
             .focus\:ring-accent-gold:focus { --tw-ring-color: rgb(255 215 0 / var(--tw-ring-opacity)); }
+            body { background: linear-gradient(135deg, #FFD700 0%, #FFF8DC 50%, #FFD700 100%); min-height: 100vh; }
         </style>
     </head>
-    <body class="bg-primary-krem font-sans text-gray-900 antialiased">
+    <body class="font-sans text-gray-900 antialiased">
         <div class="min-h-screen flex items-center justify-center p-6">
             <div class="w-full max-w-md">
                 <div class="text-center mb-6">
@@ -42,7 +43,7 @@
                     </a>
                 </div>
 
-                <div class="bg-white shadow-lg rounded-lg px-6 py-6">
+                <div class="bg-white shadow-xl rounded-lg px-6 py-6 border border-gray-200">
                     {{ $slot }}
                 </div>
             </div>

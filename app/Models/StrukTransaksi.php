@@ -12,6 +12,7 @@ class StrukTransaksi extends Model
         'no_nota',
         'total_harga',
         'metode_pembayaran',
+        'uang_dibayar',
         'tanggal_transaksi',
         'kembalian',
         'pegawai',

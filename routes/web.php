@@ -33,9 +33,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // LaporanKeuangan routes
     Route::resource('laporankeuangan', LaporanKeuanganController::class);
+    Route::get('laporankeuangan/export-csv', [LaporanKeuanganController::class, 'exportCsv'])->name('laporankeuangan.export-csv');
 
     // Transaksi routes
     Route::resource('transaksi', TransaksiController::class);
+    Route::post('transaksi/{id}/confirm-qris', [TransaksiController::class, 'confirmQris'])->name('transaksi.confirm-qris');
 });
 
 Route::middleware('auth')->group(function () {

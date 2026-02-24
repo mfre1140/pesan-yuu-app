@@ -28,6 +28,12 @@
         </div>
     @endif
 
+    @if(session('warning'))
+        <div class="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded relative mb-4" role="alert">
+            <span class="block sm:inline">{{ session('warning') }}</span>
+        </div>
+    @endif
+
     <div class="bg-white p-6 rounded-lg shadow-md">
         <table class="min-w-full divide-y divide-gray-200">
             <thead class="bg-gray-50">

@@ -10,9 +10,11 @@ class LaporanKeuanganController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $laporanKeuangans = LaporanKeuangan::orderBy('tanggal', 'desc')->get();
+        $laporanKeuangans = LaporanKeuangan::when($request->filled('start_date'), fn($q) => $q->where('tanggal', '>=', $request->start_date))
+            ->when($request->filled('end_date'), fn($q) => $q->where('tanggal', '<=', $request->end_date))
+            ->orderBy('tanggal', 'desc')->get();
 
         // Calculate totals
         $totalPemasukan = $laporanKeuangans->where('jenis', 'Pemasukan')->sum('jumlah');
@@ -23,10 +25,23 @@ class LaporanKeuanganController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Export to CSV
      */
-    public function create()
+    public function exportCsv(Request $request)
     {
+        $laporanKeuangans = LaporanKeuangan::when($request->filled('start_date'), fn($q) => $q->where('tanggal', '>=', $request->start_date))
+            ->when($request->filled('end_date'), fn($q) => $q->where('tanggal', '<=', $request->end_date))
+            ->orderBy('tanggal', 'desc')->get();
+
+        $csv = "Tanggal,Jenis,Jumlah,Keterangan,Kategori\n";
+        foreach ($laporanKeuangans as $l) {
+            $csv .= '"' . $l->tanggal . '","' . $l->jenis . '","' . $l->jumlah . '","' . str_replace('"', '""', $l->keterangan ?? '') . '","' . $l->kategori . "\"\n";
+        }
+
+        return response($csv)->header('Content-Type', 'text/csv; charset=utf-8')->header('Content-Disposition', 'attachment; filename="laporan_keuangan_' . now()->format('Y-m-d') . '.csv"');
+    }
+
+    /**
         return view('laporankeuangan.create');
     }
 

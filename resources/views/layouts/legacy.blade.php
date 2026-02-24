@@ -25,12 +25,16 @@
         .bg-accent-gold { background-color: #FFD700; }
         .text-accent-gold { color: #FFD700; }
         .focus\:ring-accent-gold:focus { --tw-ring-color: rgb(255 215 0 / var(--tw-ring-opacity)); }
+        @media print {
+            aside { display: none !important; }
+            main { margin-left: 0 !important; padding: 0 !important; width: 100% !important; }
+        }
     </style>
 </head>
 <body class="bg-primary-krem">
-    <div class="flex min-h-screen">
+    <div class="min-h-screen">
         <!-- Sidebar -->
-        <aside class="w-64 bg-white shadow-lg flex flex-col">
+        <aside class="fixed top-0 left-0 w-64 bg-white shadow-lg flex flex-col min-h-screen z-10">
             <div class="p-6">
                 <h1 class="text-2xl font-bold text-accent-gold">Pesan yUU</h1>
                 <p class="text-gray-600">Restaurant Management</p>
@@ -75,7 +79,7 @@
         </aside>
 
         <!-- Main Content -->
-        <main class="flex-1 p-6">
+        <main class="ml-64 p-6">
             @yield('content')
         </main>
     </div>
